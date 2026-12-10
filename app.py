@@ -1,18 +1,34 @@
-"""BIS-TD-45-EC - interactive dashboard (Streamlit). Run: python -m streamlit run app.py"""
+"""BIS-TD-45-EC - interactive dashboard (Streamlit)."""
+
 import copy
-import pathlib
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import streamlit as st
+
 from inputs import ECON, FIN
 from model import econ_values, business_case
 
-BASE = pathlib.Path(__file__).parent
+BASE = Path(__file__).resolve().parent
 R = BASE / "results"
+
 st.set_page_config(page_title="BIS-TD-45-EC", layout="wide")
-st.title("CartGuard")
-st.subheader("Release-readiness and defect-risk decision tool for e-commerce")
-st.caption("BIS-TD-45-EC | BIS 602 | E-commerce platform (Amazon-scale case) | USD | Sourced: revenue per hour, abandonment, defect curve. Everything else is illustrative.")
+
+# Check required files
+required_files = [
+    R / "data" / "forecast_next_cycles.csv",
+    R / "threshold_sweep.csv",
+    R / "readiness_score.csv",
+]
+
+missing_files = [str(f.relative_to(BASE)) for f in required_files if not f.exists()]
+
+if missing_files:
+    st.error("Missing required files:")
+    for file in missing_files:
+        st.write(f"- {file}")
+    st.stop()
 
 fc = pd.read_csv(R / "data" / "forecast_next_cycles.csv")
 marg = np.diff(np.concatenate([[0.0], fc["expected_new_defects"].to_numpy(float)]))
