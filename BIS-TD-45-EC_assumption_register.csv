@@ -1,0 +1,31 @@
+id,assumption,value,unit,type,source_or_basis,owner
+A01,Currency,USD,,fixed,Project brief,Analyst
+A02,Horizon,3,years,given,Project brief (e-commerce scenario),Analyst
+A03,Discount rate,10,% per year,illustrative,Teaching assumption,Analyst
+A04,Amazon North America net sales FY2025,426.3,billion USD,sourced,Amazon FY2025 annual results,Public filing
+A05,Revenue per hour,48664384,USD per hour,derived,A04 divided by 8760 hours,Analyst
+A06,Cart abandonment rate,70.22,%,sourced proxy,Baymard Institute average (general rate; not specific to checkout failure),Public study
+A07,Share of sessions hit by a critical defect,0.10,%,illustrative,No public data; sensitivity-tested (break-even 0.068%),Analyst
+A08,Hours to resolve a triggered critical defect,2,hours,illustrative,Teaching assumption,Analyst
+A09,Severity mix critical/major/minor,10/30/60,%,illustrative,Teaching assumption,Analyst
+A10,Major defect loss as share of critical loss,20,%,illustrative,Teaching assumption,Analyst
+A11,Probability an escaped defect is triggered,50,%,illustrative,Teaching assumption (break-even 34%),Analyst
+A12,Fix cost of a defect found in testing,150,USD,illustrative,Teaching assumption,Analyst
+A13,Post-release fix cost multiplier,10,x,illustrative,Teaching assumption,Analyst
+A14,Cost of one extra test week,8000,USD,illustrative,Teaching assumption,Analyst
+A15,Cost of delaying release one week,5000,USD,illustrative,Teaching assumption,Analyst
+A16,Review cost per flagged module (predictor study),200,USD,illustrative,Teaching assumption,Analyst
+A17,Escape cost per missed defective module (predictor study),1500,USD,illustrative,10x fix cost (A12 x A13),Analyst
+A18,Releases per year,12,releases,illustrative,Teaching assumption,Analyst
+A19,Share of releases needing extra testing,25,%,illustrative,Teaching assumption,Analyst
+A20,Maximum extra test weeks per release,2,weeks,illustrative,Conservative cap; forecast weak beyond 1-2 weeks,Analyst
+A21,Share of forecast benefit realised,80,%,illustrative,Teaching assumption; back-test error shows forecasts are imperfect,Analyst
+A22,One-off setup cost,6000,USD,illustrative,Modelling and tooling effort,Analyst
+A23,Tooling cost per year,2000,USD,illustrative,Teaching assumption,Analyst
+A24,Analyst cost per release,500,USD,illustrative,About 5 analyst hours,Analyst
+A25,Open critical defects (release candidate),1,defects,illustrative,No public data,Analyst
+A26,Test pass rate (release candidate),96,%,illustrative,No public data,Analyst
+A27,Defect failure data,136,failures,sourced,Musa SYS1 (NRC report; hand-transcribed from a scan),Public dataset
+A28,Defect-prone module data,2109,modules,sourced,NASA KC1 (15.5% defective),Public dataset
+A29,Average test week,6748,seconds of execution,derived,Total execution time / 13.14 weeks,Analyst
+A30,Random seed / simulations,42 / 100000,,fixed,Reproducibility,Analyst
