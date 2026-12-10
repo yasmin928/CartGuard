@@ -1,0 +1,5 @@
+fit_on_first_k_failures,forecast_total_at_end,actual_total,error
+60,116,136,-20
+80,137,136,1
+100,130,136,-6
+120,133,136,-3
