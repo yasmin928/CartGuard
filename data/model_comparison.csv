@@ -1,0 +1,4 @@
+model,param1,param2,RMSE_failures,AIC
+Goel-Okumoto,124.44,0.5084,5.88,485.9
+Delayed S-shaped,112.43,1.4464,11.29,663.4
+Musa-Okumoto (log),103.396,0.0227,2.71,275.1
