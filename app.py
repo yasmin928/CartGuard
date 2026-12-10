@@ -17,7 +17,7 @@ st.set_page_config(page_title="BIS-TD-45-EC", layout="wide")
 
 # Check required files
 required_files = [
-    R / "data" / "forecast_next_cycles.csv",
+    R / "results" / "forecast_next_cycles.csv",
     R / "threshold_sweep.csv",
     R / "readiness_score.csv",
 ]
@@ -30,7 +30,7 @@ if missing_files:
         st.write(f"- {file}")
     st.stop()
 
-fc = pd.read_csv(R / "data" / "forecast_next_cycles.csv")
+fc = pd.read_csv(R / "results" / "forecast_next_cycles.csv")
 marg = np.diff(np.concatenate([[0.0], fc["expected_new_defects"].to_numpy(float)]))
 
 E, F = copy.deepcopy(ECON), copy.deepcopy(FIN)
