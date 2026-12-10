@@ -17,7 +17,7 @@ st.set_page_config(page_title="BIS-TD-45-EC", layout="wide")
 
 # Check required files
 required_files = [
-    R  / "forecast_next_cycles.csv",
+    R / "forecast_next_cycles.csv",
     R / "threshold_sweep.csv",
     R / "readiness_score.csv",
 ]
