@@ -1,0 +1,150 @@
+===== 02b_threshold_sweep.py (exit 0) =====
+ threshold  flagged  TP   FP  FN  precision  recall  total_cost
+      0.05     1378 309 1069  17      0.224   0.948      347450
+      0.10      982 276  706  50      0.281   0.847      312800
+      0.15      718 231  487  95      0.322   0.709      320750
+      0.20      561 202  359 124      0.360   0.620      328500
+      0.25      410 172  238 154      0.420   0.528      338800
+      0.30      288 131  157 195      0.455   0.402      369750
+      0.35      221 113  108 213      0.511   0.347      380650
+      0.40      175  96   79 230      0.549   0.294      394400
+      0.45      140  80   60 246      0.571   0.245      409000
+      0.50      114  67   47 259      0.588   0.206      421350
+      0.55       90  58   32 268      0.644   0.178      428700
+      0.60       75  52   23 274      0.693   0.160      433800
+      0.65       61  45   16 281      0.738   0.138      440450
+      0.70       45  34   11 292      0.756   0.104      452100
+      0.75       33  27    6 299      0.818   0.083      459150
+
+Cheapest threshold: 0.1 | cost: 312800
+Cost if nothing is tested: 489000
+
+
+===== 01_curve.py (exit 0) =====
+MODEL COMPARISON (lower RMSE/AIC = better)
+              model  param1  param2  RMSE_failures   AIC
+      Goel-Okumoto 124.440  0.5084           5.88 485.9
+  Delayed S-shaped 112.430  1.4464          11.29 663.4
+Musa-Okumoto (log) 103.396  0.0227           2.71 275.1
+Chosen model: Musa-Okumoto (log) 
+
+BACK-TEST
+  fit_on_first_k_failures  forecast_total_at_end  actual_total  error
+                      60                    116           136    -20
+                      80                    137           136      1
+                     100                    130           136     -6
+                     120                    133           136     -3 
+
+FORECAST (average test week = 6748 s of execution)
+  extra_test_weeks  expected_new_defects
+                1                   3.1
+                2                   6.0
+                3                   8.7
+                4                  11.2
+                5                  13.6
+                6                  15.9
+                7                  18.1
+                8                  20.2
+                9                  22.1
+               10                  24.0
+               11                  25.9
+               12                  27.6
+
+Saved results/discovery_curve.png
+
+
+===== 03_readiness.py (exit 0) =====
+               criterion   rule  actual met  weight  points                                        source
+   open_critical_defects   <= 0   1.000  NO      30       0                                  illustrative
+expected_new_defects_1wk   <= 3   3.100  NO      25       0             Musa-Okumoto forecast (real data)
+      test_pass_rate_pct  >= 95  96.000 YES      20      20                                  illustrative
+     last_week_discovery   <= 3   3.000 YES      15      15                Musa SYS1, week 13 (real data)
+        predictor_recall >= 0.8   0.847 YES      10      10 KC1 logistic model, threshold 0.1 (real data)
+
+READINESS SCORE: 45 / 100   (release threshold: 80)
+VERDICT: NOT READY by exit criteria
+Criteria not met: open_critical_defects, expected_new_defects_1wk
+Saved results/readiness_score.png
+
+
+===== 04_emv.py (exit 0) =====
+COST OF ONE ESCAPED DEFECT
+  revenue per hour (Amazon NA)       : 48,664,384
+  loss if the defect is critical      : 68,344
+  expected lost revenue per escape    : 5,468
+  + extra fix cost after release      : 1,350
+  = value of catching one defect      : 6,818
+  cost of one more test week          : 13,000
+
+MARGINAL VALUE OF EACH EXTRA TEST WEEK
+ extra_week  defects_caught  value_of_week  cost_of_week  net_value
+          1             3.1        21134.0         13000     8134.0
+          2             2.9        19771.0         13000     6771.0
+          3             2.7        18407.0         13000     5407.0
+          4             2.5        17044.0         13000     4044.0
+          5             2.4        16362.0         13000     3362.0
+          6             2.3        15680.0         13000     2680.0
+          7             2.2        14999.0         13000     1999.0
+          8             2.1        14317.0         13000     1317.0
+          9             1.9        12953.0         13000      -47.0
+         10             1.9        12953.0         13000      -47.0
+         11             1.9        12953.0         13000      -47.0
+         12             1.7        11590.0         13000    -1410.0
+
+Optimal number of extra weeks: 8  (net gain vs releasing now: 33,714)
+
+BREAK-EVEN
+  expected defects found by week 1 : 3.10
+  break-even defects per week      : 1.91  -> new exit criterion: <= 1.9
+  release now wins if sessions affected by a critical defect < 0.052% (base 0.10%)
+
+EMV COMPARISON (expected cost, USD)
+  A) Release now          : 21,535   (95th percentile 86,513)
+  B) Test 1 more week     : 13,465   (95th percentile 13,900)
+  EMV advantage of B      : 8,070
+  P(release-now costs more than testing): 46.1%
+  Self-check passed: Monte Carlo mean matches the analytic EMV.
+
+RECOMMENDATION: TEST ONE MORE WEEK (do not release now)
+Saved results/marginal_week_value.png
+
+
+===== 05_finance.py (exit 0) =====
+BASE CASE (3 years, 10% discount rate, USD)
+  year  benefit  cost     net  discount_factor  pv_net  cumulative_net
+    0      0.0  6000 -6000.0           1.0000 -6000.0         -6000.0
+    1  35773.0  8000 27773.0           0.9091 25248.0         21773.0
+    2  35773.0  8000 27773.0           0.8264 22953.0         49545.0
+    3  35773.0  8000 27773.0           0.7513 20866.0         77318.0
+
+  NPV                         : 63,066
+  ROI                         : 244%
+  Benefit-cost ratio          : 3.44
+  Payback                     : 0.22 years
+  Revenue-at-risk avoided/year: 78,733
+
+SCENARIOS
+ scenario    NPV  ROI_%   BCR payback_years  RaR_avoided_per_year
+   worst -31215   -100  0.00          none                     0
+    base  63066    244  3.44          0.22                 78733
+    best 572345   2234 23.34          0.02                283437 
+
+SENSITIVITY (NPV when each input moves -30% / +30%)
+                           driver  base_value  npv_at_-30%  npv_at_+30%  swing
+share_sessions_affected_critical       0.001         4327       121805 117478
+                  cycle_cost_usd    8000.000        91715        34418  57297
+    share_releases_needing_extra       0.250        36378        89755  53377
+            decision_realization       0.800        36378        85307  48929
+                  delay_cost_usd    5000.000        80972        45161  35811
+         post_release_multiplier      10.000        46952        79181  32230
+    analyst_cost_per_release_usd     500.000        67543        58590   8953
+                   discount_rate       0.100        66884        59575   7309
+                  setup_cost_usd    6000.000        64866        61266   3600 
+
+BREAK-EVEN VALUES (the input value at which NPV = 0)
+  share_sessions_affected_critical: base 0.001  ->  break-even 0.0006779
+  p_trigger: base 0.5  ->  break-even 0.33895
+  abandonment_rate: base 0.7022  ->  break-even 0.47602
+
+Saved results/tornado.png and results/cumulative_cash_flow.png
+

@@ -1,0 +1,4 @@
+driver,base_value,break_even_value
+share_sessions_affected_critical,0.001,0.0006779
+p_trigger,0.5,0.33895
+abandonment_rate,0.7022,0.47602

@@ -1,0 +1,6 @@
+criterion,rule,actual,met,weight,points,source
+open_critical_defects,<= 0,1.0,NO,30,0,illustrative
+expected_new_defects_1wk,<= 3,3.1,NO,25,0,Musa-Okumoto forecast (real data)
+test_pass_rate_pct,>= 95,96.0,YES,20,20,illustrative
+last_week_discovery,<= 3,3.0,YES,15,15,"Musa SYS1, week 13 (real data)"
+predictor_recall,>= 0.8,0.847,YES,10,10,"KC1 logistic model, threshold 0.1 (real data)"

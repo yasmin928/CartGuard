@@ -1,0 +1,13 @@
+check,result,detail
+Musa data has 136 failures,PASS,136 rows
+Weekly failures add up to 136,PASS,136
+"Musa execution time totals 88,682 s",PASS,88682
+"KC1 has 2,109 modules, 326 defective",PASS,2109 rows
+Threshold sweep: TP + FN is constant,PASS,TP+FN = 326
+Forecast grows with extra weeks,PASS,monotonic increase
+Back-test error within 10 failures (k>=80),PASS,"[-20, 1, -6, -3]"
+Exit-criteria weights sum to 100,PASS,100
+Severity mix sums to 1,PASS,1.0
+Monte Carlo EMV matches analytic EMV (3%),PASS,"MC 21,535 vs analytic 21,599"
+NPV: PV(benefits) - PV(costs) = NPV,PASS,"63,066"
+NPV matches the cash-flow table,PASS,"table 63,067"
