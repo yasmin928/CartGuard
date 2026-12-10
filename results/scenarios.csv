@@ -1,0 +1,4 @@
+scenario,NPV,ROI_%,BCR,payback_years,RaR_avoided_per_year
+worst,-31215,-100,0.0,none,0
+base,63066,244,3.44,0.22,78733
+best,572345,2234,23.34,0.02,283437

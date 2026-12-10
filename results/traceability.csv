@@ -1,0 +1,18 @@
+reported_number,value,source_file,produced_by
+Best growth model (lowest AIC),Musa-Okumoto (log) (RMSE 2.71),model_comparison.csv,01_curve.py
+"Expected new defects, 1 extra week",3.1,forecast_next_cycles.csv,01_curve.py
+Cheapest flagging threshold,0.1,threshold_sweep.csv,02b_threshold_sweep.py
+Predictor recall at that threshold,0.847,threshold_sweep.csv,02b_threshold_sweep.py
+Predictor precision at that threshold,0.281,threshold_sweep.csv,02b_threshold_sweep.py
+Readiness score (of 100),45,readiness_score.csv,03_readiness.py
+Value of catching one defect (USD),"6,818",computed by model.py from inputs.py,04_emv.py
+Cost of one extra test week (USD),"13,000",computed by model.py from inputs.py,04_emv.py
+Break-even defects per week,1.91,computed by model.py from inputs.py,04_emv.py
+EMV release now (USD),"21,535",emv_comparison.csv,04_emv.py
+EMV test one more week (USD),"13,465",emv_comparison.csv,04_emv.py
+"NPV, 3 years (USD)","63,066",cash_flow.csv,05_finance.py
+ROI,244%,cash_flow.csv,05_finance.py
+Benefit-cost ratio,3.44,cash_flow.csv,05_finance.py
+Payback (years),0.22,cash_flow.csv,05_finance.py
+Revenue-at-risk avoided per year (USD),"78,733",cash_flow.csv,05_finance.py
+Break-even share of sessions hit,0.068%,break_even.csv,05_finance.py

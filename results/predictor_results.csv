@@ -1,0 +1,3 @@
+model,TP,FP,FN,TN,precision,recall,flagged_share
+Rule v(g)>10,14,15,84,520,0.483,0.143,0.046
+Logistic regression,67,134,31,401,0.333,0.684,0.318
