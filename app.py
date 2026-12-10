@@ -14,7 +14,7 @@ st.title("CartGuard")
 st.subheader("Release-readiness and defect-risk decision tool for e-commerce")
 st.caption("BIS-TD-45-EC | BIS 602 | E-commerce platform (Amazon-scale case) | USD | Sourced: revenue per hour, abandonment, defect curve. Everything else is illustrative.")
 
-fc = pd.read_csv(R / "forecast_next_cycles.csv")
+fc = pd.read_csv(R / "data" / "forecast_next_cycles.csv")
 marg = np.diff(np.concatenate([[0.0], fc["expected_new_defects"].to_numpy(float)]))
 
 E, F = copy.deepcopy(ECON), copy.deepcopy(FIN)
