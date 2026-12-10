@@ -30,7 +30,7 @@ if missing_files:
         st.write(f"- {file}")
     st.stop()
 
-fc = pd.read_csv(R / "results" / "forecast_next_cycles.csv")
+fc = pd.read_csv(R / "forecast_next_cycles.csv")
 marg = np.diff(np.concatenate([[0.0], fc["expected_new_defects"].to_numpy(float)]))
 
 E, F = copy.deepcopy(ECON), copy.deepcopy(FIN)
